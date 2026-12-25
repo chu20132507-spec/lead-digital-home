@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>羚数智能 | 制造业 AI 智能体与工业软件</title>
+  <link rel="stylesheet" href="css/home.css">
+  <script defer src="js/three.min.js"></script>
+  <script defer src="js/crystal-scenes.js"></script>
+  <script defer src="js/home.js"></script>
+</head>
+<body id="home">
+<a class="skip" href="#main">跳至正文</a>
+<header>
+  <div class="wrap bar">
+    <a href="#home"><img width="145" src="assets/lead-digital.svg" alt="羚数智能首页"></a>
+    <button id="menu" aria-expanded="false" aria-controls="navigation">菜单</button>
+    <nav id="navigation" aria-label="主导航">
+      <a href="#home" aria-current="location">首页</a>
+      <a href="#products">产品能力</a>
+      <a href="#delivery">制造交付</a>
+      <a href="#solutions">解决方案</a>
+      <a href="#cases">成功案例</a>
+      <a href="https://www.leadigital.cn/serve.html">服务支持</a>
+      <a href="#about">了解羚数</a>
+    </nav>
+    <button class="primary contact">联系我们 <span>↗</span></button>
+  </div>
+</header>
+<main id="main">
+  <!-- 文字与模型分层，WebGL 不可用时保留静态预览。 -->
+  <section class="hero">
+    <div class="wrap stage">
+      <div class="intro">
+        <small>羚数智能 · LEAD DIGITAL</small>
+        <h1 aria-label="羚数智能-专业先进的工业垂类大模型与人工智能应用服务商">专业先进的<span>工业垂类大模型</span><br>与人工智能应用服务商</h1>
+        <p>专注制造业的生成式 AI Agent 平台与应用</p>
+        <div class="actions">
+          <a class="primary" href="#products">羚数产品 <span>→</span></a>
+          <a class="secondary" href="#cases">成功案例</a>
+        </div>
+      </div>
+      <figure aria-label="羚数智能品牌动画">
+        <canvas aria-label="机械拆解、工程设计、产线制造与团队协同"></canvas>
+        <aside aria-hidden="true"></aside>
+        <figcaption hidden>
+          <button id="pause" aria-label="暂停">Ⅱ</button>
+          <div class="timeline"><button>机械拆解</button><button>工程设计</button><button>产线制造</button><button>团队协同</button><button>羚数智能</button></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <aside class="wrap proof" aria-label="企业资质与荣誉">
+    <div><b>20<sup>+</sup> 年</b>制造业服务经验</div>
+    <div><b>SAIL Top 10</b>2024 世界人工智能大会</div>
+    <div><b>国家级 AI 实验室</b>指定合作伙伴</div>
+    <div><b>国家网信办备案</b>百工工业垂类大模型</div>
+  </aside>
+  <section id="products" class="wrap block">
+    <small>PRODUCTS</small><h2>羚数产品</h2>
+    <div class="choices" role="group" aria-label="选择产品"></div>
+    <article id="product" aria-live="polite"></article>
+  </section>
+  <!-- 独立文档隔离原作的坐标系与动画样式。 -->
+  <section id="delivery" aria-label="制造交付">
+    <iframe src="delivery.html" title="制造交付 · 设计、制造与采购智能体"></iframe>
+  </section>
+  <section id="solutions" class="tint">
+    <div class="wrap block">
+      <small>SOLUTIONS</small><h2>解决方案</h2>
+      <details open><summary>产品设计协同</summary>
+        <p>围绕项目需求分析、设计图纸分析与设计任务管理，连接设计知识、工艺说明书和工艺路线生成。</p></details>
+      <details><summary>制造运营管理</summary>
+        <p>结合生产任务调度、工程变更管理与产能资源调整，支持进度预测、工时优化及项目成本分析。</p></details>
+      <details><summary>供应链管理</summary>
+        <p>从物料齐套、招投标分析和采购建议，到船期跟踪、提单跟踪与报关管理。</p></details>
+      <button class="primary contact">咨询解决方案 <span>↗</span></button>
+    </div>
+  </section>
+  <section id="cases" class="wrap block">
+    <small>CUSTOMER STORIES</small><h2>成功案例</h2><p>各行业头部企业选择羚数</p>
+    <div class="stories" tabindex="0" role="region" aria-label="客户案例，窄屏可横向滚动">
+      <article>
+        <div class="logo"><img src="assets/hrdd.png" alt="上海华润大东船务工程有限公司商标"></div>
+        <h3>上海华润大东船务工程有限公司</h3>
+        <p>通过多智能体供应链管理系统打通采购和库存管理，提高物料响应速度，改善库存成本控制。</p>
+        <a href="https://www.leadigital.cn/case/detail/187.html" aria-label="查看上海华润大东船务工程有限公司案例详情">案例详情 →</a>
+      </article>
+      <article>
+        <div class="logo"><img src="assets/cee.png" alt="中国电气装备集团有限公司商标"></div>
+        <h3>中国电气装备集团有限公司</h3>
+        <p>联合羚数智能开发智能设计与仿真系统，将 AI 应用于电力设备设计，提高研发效率。</p>
+        <a href="https://www.leadigital.cn/case/detail/186.html" aria-label="查看中国电气装备集团有限公司案例详情">案例详情 →</a>
+      </article>
+      <article>
+        <div class="logo"><img src="assets/zpmc.png" alt="上海振华重工商标"></div>
+        <h3>上海振华重工</h3>
+        <p>采用多智能体制造交付系统，在按订单设计（ETO）的生产模式下优化物料协调，提高交付效率。</p>
+        <a href="https://www.leadigital.cn/case/detail/185.html" aria-label="查看上海振华重工案例详情">案例详情 →</a>
+      </article>
+    </div>
+    <div class="actions"><a class="secondary" href="https://www.leadigital.cn/case.html">全部客户案例 →</a><button class="contact">咨询类似项目 ↗</button></div>
+  </section>
+  <section id="about" class="wrap block">
+    <small>LEAD DIGITAL</small><h2>了解羚数</h2>
+    <p>上海羚数智能科技有限公司专注于制造业，为制造企业提供工业大模型、AI 智能体及工业软件。</p>
+    <a href="https://www.leadigital.cn/about.html">公司介绍与资质 →</a>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><strong>羚数智能 · 工业大模型 AI Agent + 数字化专业服务商</strong>
+    <a href="#products">产品能力</a><a href="https://www.leadigital.cn/news.html">羚数动态</a>
+    <a href="https://www.leadigital.cn/join.html">加入我们</a>
+    <a href="tel:4000217566">400-021-7566</a><a href="#home">返回顶部 ↑</a>
+  </div>
+</footer>
+<dialog aria-labelledby="contact-title">
+  <form method="dialog"><button aria-label="关闭">×</button></form>
+  <h2 id="contact-title">联系我们</h2>
+  <p>产品演示、方案咨询与项目合作，请拨打羚数服务热线。</p>
+  <a href="tel:4000217566">400-021-7566</a>
+  <button id="copy" aria-live="polite">复制号码</button>
+  <address>上海市浦东新区育仁路188弄1号16、17层</address>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,577 @@
+/* 全局排版与交互状态 */
+:root {
+  --ink:#101f42;
+  --blue:#1058dc;
+  --line:#dce6f4;
+  --orange:#ff741e;
+  scroll-padding-top:80px;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  color:var(--ink);
+  font:16px/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+
+.wrap {
+  width:86%;
+  max-width:1320px;
+  margin:auto;
+}
+
+button,a {
+  color:inherit;
+  text-decoration:none;
+  font:inherit;
+  cursor:pointer;
+}
+
+button {
+  background:none;
+  border:0;
+  min-height:44px;
+  padding:0 12px;
+}
+
+button:hover,a:hover,summary:hover,main .block>a {
+  color:var(--blue);
+}
+
+:focus-visible {
+  outline:3px solid #ce5300;
+  outline-offset:4px;
+}
+
+.skip {
+  position:fixed;
+  top:-100px;
+  background:white;
+  z-index:10;
+}
+
+.skip:focus {
+  top:10px;
+}
+
+.primary,.secondary {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:22px;
+  padding:0 24px;
+  height:50px;
+  border-radius:8px;
+  font-weight:600;
+}
+
+.primary {
+  background:var(--blue);
+  color:white;
+  box-shadow:0 6px 18px #1259dd21;
+}
+
+.primary:hover {
+  color:white;
+  background:#063da6;
+}
+
+.secondary {
+  border:1px solid #aebfd7;
+  background:#ffffff90;
+}
+
+.secondary:hover {
+  border-color:currentColor;
+}
+
+.primary span {
+  font:22px Arial;
+}
+
+.actions,.bar,nav,footer .wrap,.choices {
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.actions {
+  margin-top:34px;
+  flex-wrap:wrap;
+}
+
+/* 固定导航，锚点预留顶部空间 */
+header {
+  position:sticky;
+  top:0;
+  background:#fffffff5;
+  z-index:5;
+  border-bottom:1px solid #e6edf7;
+}
+
+.bar {
+  height:78px;
+  justify-content:space-between;
+}
+
+.bar img {
+  display:block;
+}
+
+nav {
+  gap:clamp(22px,3vw,54px);
+  font-size:15px;
+}
+
+nav a {
+  padding:26px 0;
+  position:relative;
+}
+
+[aria-current] {
+  color:var(--blue);
+  font-weight:bold;
+}
+
+[aria-current]:after {
+  content:"";
+  position:absolute;
+  inset:auto 10% 0;
+  height:3px;
+  background:var(--blue);
+}
+
+.bar .primary {
+  height:44px;
+  padding:0 19px;
+  gap:14px;
+  font-size:15px;
+}
+
+#menu {
+  display:none;
+}
+
+/* 首屏：浅色工程网格、刻度环和地面投影独立于模型。 */
+.hero {
+  overflow:hidden;
+  background:radial-gradient(ellipse at 77% 69%,#cce4ff,transparent 48%),linear-gradient(105deg,#fff,#f4f9ff 45%,#e7f3ff);
+}
+
+.stage {
+  display:flex;
+  align-items:center;
+  position:relative;
+  height:clamp(560px,45vw,730px);
+}
+
+.intro {
+  position:relative;
+  z-index:1;
+}
+
+small {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:#1554b3;
+  font:bold 12px Arial;
+  letter-spacing:2.3px;
+}
+
+small:before {
+  content:"";
+  width:30px;
+  height:3px;
+  background:var(--orange);
+}
+
+h1 {
+  font-size:min(3.44vw,53px);
+  letter-spacing:-.04em;
+  line-height:1.22;
+  margin:25px 0 20px;
+}
+
+h1 span {
+  color:var(--blue);
+}
+
+p {
+  line-height:1.9;
+  color:#495d79;
+}
+
+.intro p {
+  font-size:clamp(16px,1.28vw,20px);
+}
+
+figure {
+  position:absolute;
+  right:-7%;
+  width:64%;
+  aspect-ratio:1;
+  margin:0;
+  display:grid;
+  place-items:center;
+}
+
+canvas,figure aside{position:absolute;width:100%;height:100%}
+canvas{filter:drop-shadow(0 17px 15px #2054ad26)}
+figure aside{display:grid;place-items:center;visibility:hidden}
+figure aside div{position:relative;width:74%;aspect-ratio:384/118}
+figure aside img{position:absolute;inset:0;width:100%;transform-origin:16.67% 41%}
+figcaption{position:absolute;top:82%;width:79%;left:9%;align-items:center;gap:12px}
+figcaption:not([hidden]){display:flex}
+#pause{border:1px solid #ccdff5;border-radius:50%;background:white;min-width:44px}
+.timeline{display:flex;gap:10px;flex:1}
+.timeline button{flex:1;font-size:14px;padding:0;position:relative;color:#405572}
+.timeline button:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#1664f5 var(--w),#c6d9f1 var(--w))}
+.timeline .active{color:#064dbf;font-weight:bold}
+[aria-pressed=true] {
+  color:var(--blue);
+  background:#dfedff;
+  font-weight:bold;
+}
+
+/* 企业背书与正文 */
+.proof {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  text-align:center;
+  padding:40px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.proof div {
+  font-size:14px;
+  color:#50617b;
+}
+
+.proof div+div {
+  border-left:1px solid var(--line);
+}
+
+b {
+  display:block;
+  font-size:clamp(20px,1.85vw,31px);
+  color:var(--ink);
+  margin-bottom:5px;
+}
+
+sup {
+  color:var(--orange);
+  line-height:0;
+}
+
+.block {
+  padding:84px 0;
+}
+
+h2 {
+  font-size:clamp(30px,3vw,46px);
+  margin:12px 0 30px;
+}
+
+h3 {
+  font-size:24px;
+  margin:12px 0;
+}
+
+.choices {
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.choices button {
+  padding:0 18px;
+  border-radius:7px;
+}
+
+#product,.tint {
+  background:#f2f7ff;
+}
+
+#product {
+  padding:5%;
+  margin-top:20px;
+  border-radius:16px;
+  background:linear-gradient(115deg,#f2f8ff 55%,#cee5ff);
+}
+
+#product p {
+  max-width:680px;
+}
+
+summary {
+  cursor:pointer;
+  font-size:19px;
+  font-weight:600;
+  padding:22px 0;
+}
+
+details {
+  border-bottom:1px solid #ceddee;
+}
+
+details p {
+  margin:0 0 26px;
+}
+
+details+button {
+  margin-top:30px;
+}
+
+.stories {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.stories article {
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+
+em {
+  font-style:normal;
+  color:var(--blue);
+}
+
+#about {
+  border-top:1px solid var(--line);
+}
+
+footer {
+  background:var(--ink);
+  color:white;
+}
+
+footer .wrap {
+  padding:45px 0;
+  flex-wrap:wrap;
+  gap:26px;
+}
+
+footer strong {
+  margin-right:auto;
+}
+
+footer a:hover {
+  color:#ffad73;
+}
+
+dialog {
+  border:none;
+  border-radius:16px;
+  padding:32px;
+  color:inherit;
+  width:min(460px,92%);
+}
+
+dialog::backdrop {
+  background:#07163280;
+}
+
+dialog form {
+  float:right;
+  font-size:28px;
+}
+
+dialog a {
+  font-size:22px;
+  color:var(--blue);
+}
+
+address {
+  margin-top:20px;
+  font-style:normal;
+  font-size:14px;
+}
+
+/* 窄屏菜单与单列阅读顺序 */
+@media(max-width:1050px){
+ #menu {
+  display:block;
+  order:3;
+}
+
+ .bar .primary {
+  margin-left:auto;
+}
+
+ nav {
+  display:none;
+  position:absolute;
+  inset:100% 0 auto;
+  background:white;
+  padding:12px 7%;
+  box-shadow:0 14px 18px #11284c14;
+}
+
+ nav.open {
+  display:grid;
+  gap:0;
+}
+
+ nav a {
+  padding:10px 0;
+}
+
+ [aria-current]:after {
+  display:none;
+}
+
+ .wide {
+  display:none;
+}
+
+ .intro {
+  width:52%;
+}
+
+}
+@media(max-width:800px){
+ .bar {
+  height:66px;
+  gap:4px;
+}
+
+ .bar img {
+  width:116px;
+}
+
+ .bar .primary {
+  padding:0 12px;
+  font-size:14px;
+}
+
+ .bar span {
+  display:none;
+}
+
+ .stage {
+  height:auto;
+  display:block;
+  padding-top:48px;
+}
+
+ .intro {
+  width:100%;
+}
+
+ h1 {
+  font-size:clamp(23px,7.1vw,42px);
+  margin:18px 0;
+}
+
+ .intro p {
+  font-size:15px;
+}
+
+ .actions {
+  gap:10px;
+  margin-top:24px;
+}
+
+ .actions>* {
+  font-size:14px;
+  padding:0 14px;
+  gap:10px;
+}
+
+ figure {
+  position:relative;
+  right:auto;
+  width:min(116%,500px);
+  margin:-6% auto 0;
+  left:50%;
+  transform:translateX(-50%);
+  margin-left:0;
+}
+
+ figcaption {
+  top:84%;
+}
+
+ .proof {
+  grid-template-columns:1fr 1fr;
+  gap:26px 0;
+  width:96%;
+}
+
+ .proof div {
+  font-size:12px;
+}
+
+ .proof div:nth-child(3) {
+  border:none;
+}
+
+ b {
+  font-size:17px;
+}
+
+ .block {
+  padding:54px 0;
+}
+
+ summary {
+  font-size:16px;
+}
+
+ .choices button {
+  padding:0 9px;
+  font-size:14px;
+}
+
+ footer .wrap {
+  gap:16px;
+}
+
+}
+/* 原作按正方形相机取景，给进度条单独留出底部空间。 */
+nav{gap:min(2.3vw,42px)}
+figure{width:min(57%,740px);right:-4%;margin-top:-35px}
+figcaption{top:91%;width:90%;left:5%}
+#delivery iframe{display:block;border:0;width:100%;height:clamp(610px,calc(100svh - 82px),920px)}
+.stories article{display:flex;flex-direction:column;padding:26px}
+.stories .logo{height:96px;overflow:hidden;display:grid;place-content:center}
+.logo img{display:block;width:166px}
+.stories article:last-child img{transform:translateY(20px)}
+.stories h3{font-size:clamp(17px,1.38vw,22px)}
+.stories p{margin:0 0 20px}
+.stories a{margin-top:auto;color:var(--blue)}
+.stories a:hover{text-decoration:underline}
+@media(min-width:801px) and (max-width:1100px){
+ .timeline button{font-size:12px}
+ figcaption{width:100%;left:0}
+}
+@media(max-width:800px){
+ figure{width:min(116%,500px);margin:-2% 0 32px;right:auto}
+ figcaption{width:96%;left:2%;gap:6px}
+ .timeline{gap:5px}
+ .timeline button{font-size:clamp(11px,3vw,14px)}
+ .intro p{font-size:14px}
+}
+.stories article:last-child img{clip-path:inset(0 0 42% 0)}
+
+/* 三张案例始终同排。窄屏仅在案例内部横滑，保留下一张卡片的边缘。 */
+@media (max-width: 1050px) {
+  .stories { gap: 12px; }
+  .stories article { min-width: 0; padding: 16px; }
+  .stories img { max-width: 100%; }
+}
+@media (max-width: 740px) {
+  .stories {
+    grid-template-columns: repeat(3, min(85%, 320px));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+  }
+  .stories article { scroll-snap-align: start; padding: 22px; }
+}
